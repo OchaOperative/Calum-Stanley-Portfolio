@@ -3,6 +3,7 @@ layout: layout.njk
 title: Calum Stanley's Portfolio
 ---
 
+{% from "templates.njk" import aicon %}
 
 <div class="banner">
     <div class="card-text">
@@ -27,6 +28,7 @@ title: Calum Stanley's Portfolio
         <img class="avatar" src="/img/Icon.jpg" width="100%">
         <ul class="collection pod">
             <li>
+                {{ aicon("img/GitHub_Invertocat_Black.svg", "https://github.com/OchaOperative") }}
                 <a href="https://github.com/OchaOperative" target="_blank" rel="noreferrer noopener">
                     <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" fill="none"
                         viewBox="0 0 98 96">
