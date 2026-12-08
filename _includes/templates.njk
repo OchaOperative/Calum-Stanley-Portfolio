@@ -1,6 +1,24 @@
 {% macro aicon(image, link) %}
-    <a href="{{ link }}" target="_blank" rel="noreffer noopener">
-        <img src="{{ image }}">
+     {% set isExternal = link.startsWith('https://') %}
+
+    <a style="display: block;" href="{{ link }}" 
+    {% if isExternal %}
+         target="_blank" rel="noreffer noopener"
+    {% endif %}>
+
+        <img class="icon" src="{{ image }}">
     </a>
 
+{% endmacro %}
+
+{% macro panel() %}
+        <div class="main-body visual-pop under-bordered">
+            {{ caller() }}
+        </div>
+{% endmacro %}
+
+{% macro button() %}
+    <div class="button pod visual-pop">
+        {{ caller() }}
+    </div>
 {% endmacro %}
