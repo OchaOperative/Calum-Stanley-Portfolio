@@ -3,18 +3,23 @@ layout: layout.njk
 title: Projects page
 ---
 
-<div class="page-header banner">
-    <div>
-        <h1>My projects</h1>
-        <h2>Unity packages</h2>
-        <h3>Script Creator</h3>
-        <h3>Debug Utils</h3>
-        <h3>Tech Teach</h3>
-        <h2>Game Projects</h2>
-        <h3>Harbingers: Of Ink and Ruin</h3>
-        <h2>Game specific tools</h2>
-        <h3>Combat Level Creator (Harbingers)</h3>
-        <h3>Point Placer (Unreleased Project)</h3>
-        <h3></h3>
-    </div>
-</div>
+{% from "templates.njk" import panel %}
+<div></div>
+{% for tag, projects in collections.projectsByTag %}
+    <section class="project-section">
+        <div class="page-header banner visual-pop under-bordered">
+            <h2>{{ tag | capitalize }}</h2>
+        </div>
+        <div class="grid-view">
+
+            {% for project in projects %}
+                <button class="project-card visual-pop" data-dialog="project-{{ loop.index }}">
+                    <h2> {{ project.data.title }}</h2>
+                    <p>{{ project.data.description }}</p>
+                    <img src="{{ project.data.thumbnail}}">
+                </button>
+            {% endfor %}
+        </div>
+    </section>
+{% endfor %}
+

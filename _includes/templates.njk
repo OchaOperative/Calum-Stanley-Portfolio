@@ -1,7 +1,7 @@
 {% macro aicon(image, link) %}
      {% set isExternal = link.startsWith('https://') %}
 
-    <a style="display: block;" href="{{ link }}" 
+    <a href="{{ link }}" 
     {% if isExternal %}
          target="_blank" rel="noreffer noopener"
     {% endif %}>
@@ -22,3 +22,4 @@
         {{ caller() }}
     </div>
 {% endmacro %}
+
