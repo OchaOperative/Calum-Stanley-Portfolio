@@ -87,6 +87,7 @@ li {
 h1 {
     font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
     margin: 0.2em 0em;
+    text-align: center;
 }
 
 h4 {
@@ -175,6 +176,7 @@ a {
 
 p {
     font-size: large;
+    margin: 1em;
 }
 
 .header-item {
@@ -214,14 +216,56 @@ p {
     border-radius: 10px;
 }
 
-.project-card:hover {
+.project-card:not(.project-card.expanded):hover {
     cursor: pointer;
     background-color: var(--light-grey);
 
 }
 
 h2 {
+    text-align: center;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
     margin: 0.3em 0.3em;
+}
+
+.project-thumbnail {
+    max-width: 100%;
+    height: auto;
+}
+
+.project-card.expanded {
+    box-sizing:border-box;
+    max-width: calc(100% - 10vh);
+    min-height: calc(100% - 10vh);
+    align-self: center;
+    justify-self: center;
+    margin: 5vh;
+    border: none;
+    padding: 0em 1em;
+    border-radius: 20px;
+}
+
+::view-transition-group(expanding) {
+    animation-duration: 0.35s;
+    animation-timing-function: ease-in-out;
+}
+
+.close-button {
+    position: relative;
+    top: 1em;
+    left: calc(100% - 2em);
+    cursor: pointer;
+    padding: 1vh;
+    background-color: var(--panel-grey);
+    border: none;
+    border-radius: 5px;
+    width: 2em;
+    height: 2em;
+    color: darkgray;
+}
+
+body:has(dialog[open]) {
+    overflow: hidden;
 }
 
 :root {

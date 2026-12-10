@@ -16,10 +16,18 @@ title: Projects page
                 <button class="project-card visual-pop" data-dialog="project-{{ loop.index }}">
                     <h2> {{ project.data.title }}</h2>
                     <p>{{ project.data.description }}</p>
-                    <img src="{{ project.data.thumbnail}}">
+                    <img class="project-thumbnail" src="{{ project.data.thumbnail}}">
                 </button>
             {% endfor %}
+            
         </div>
     </section>
+    {% for project in projects %}
+        <dialog id="project-{{ loop.index }}" class="project-card expanded">
+            <button class="close-button" data-close>X</button>
+            <h1> {{ project.data.title }}</h1>
+            {{ project.templateContent | safe }}
+        </dialog>
+    {% endfor %}
 {% endfor %}
 
