@@ -23,3 +23,9 @@
     </div>
 {% endmacro %}
 
+{% macro glink(link) %}
+    <a class="link-button pod visual-pop" target="_blank" rel="noreffer noopener" href="{{ link }}">
+        <h2>See package on GitHub:</h2>
+        <img style="width: 3em;" src="\img\GitHub_Invertocat_Black.svg">
+    </a>
+{% endmacro %}

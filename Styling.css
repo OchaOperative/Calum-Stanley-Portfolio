@@ -126,6 +126,7 @@ p {
 
 html {
     background-color: var(--dark-grey);
+    scrollbar-color: var(--panel-grey) var(--overlay-black);
 
 }
 
@@ -186,20 +187,8 @@ p {
 .grid-view {
     display: grid;
     margin: 1em;
-    --gap: 1em;
-    --min-col-width: 250px;
-    --max-cols: 2;
-
-    display: grid;
-    gap: var(--gap);
-
-    /* Calculate the exact width of 1 column when at max capacity, accounting for gaps */
-    --total-gap-width: calc(var(--gap) * (var(--max-cols) - 1));
-    --max-col-width: calc((100% - var(--total-gap-width)) / var(--max-cols));
-
-    /* Force each column to be at least the max-capacity width so more columns can't fit */
-    grid-template-columns: repeat(auto-fit,
-            minmax(max(var(--min-col-width), var(--max-col-width)), 1fr));
+    gap: 1em;
+    grid-template-columns: repeat(3, 1fr);
 }
 
 .project-section {
@@ -216,6 +205,18 @@ p {
     border-radius: 10px;
 }
 
+img {
+    display: block;
+    margin: auto;
+    width: 50%;
+}
+
+video {
+    display: block;
+    margin: auto;
+    width: 75%;
+}
+
 .project-card:not(.project-card.expanded):hover {
     cursor: pointer;
     background-color: var(--light-grey);
@@ -229,43 +230,78 @@ h2 {
 }
 
 .project-thumbnail {
-    max-width: 100%;
+    display: grid;
+    aspect-ratio: 16 / 9;
+    width: 100%;
+}
+
+img.project-card {
+    width: 100%;
     height: auto;
+    margin: none;
 }
 
 .project-card.expanded {
-    box-sizing:border-box;
+    box-sizing: border-box;
     max-width: calc(100% - 10vh);
-    min-height: calc(100% - 10vh);
+    height: calc(100% - 10vh);
     align-self: center;
     justify-self: center;
     margin: 5vh;
     border: none;
     padding: 0em 1em;
     border-radius: 20px;
+    overflow-y: hidden;
+    background-color: var(--button-dark);
+}
+
+.project-card.expanded::backdrop {
+    background-color: var(--overlay-black);
+
 }
 
 ::view-transition-group(expanding) {
-    animation-duration: 0.35s;
+    animation-duration: 0.25s;
     animation-timing-function: ease-in-out;
 }
 
 .close-button {
     position: relative;
     top: 1em;
-    left: calc(100% - 2em);
+    left: calc(100% - 3em);
     cursor: pointer;
     padding: 1vh;
     background-color: var(--panel-grey);
     border: none;
-    border-radius: 5px;
-    width: 2em;
-    height: 2em;
+    border-radius: 8px;
+    width: 3em;
+    height: 3em;
     color: darkgray;
+
+}
+
+.card-info {
+    overflow-y: auto;
+    height: 87%;
+    background-color: var(--dark-grey);
+}
+
+ul.bullet {
+    list-style-position: outside;
+    margin-left: 2.3em;
+    font-size: large;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
 }
 
 body:has(dialog[open]) {
     overflow: hidden;
+    position: fixed;
+}
+
+body {
+    /* STOP MOVING AROUND! */
+    overflow-x: hidden;
+    overflow-y: scroll !important;
 }
 
 :root {

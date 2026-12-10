@@ -3,8 +3,6 @@ layout: layout.njk
 title: Projects page
 ---
 
-{% from "templates.njk" import panel %}
-<div></div>
 {% for tag, projects in collections.projectsByTag %}
     <section class="project-section">
         <div class="page-header banner visual-pop under-bordered">
@@ -13,20 +11,29 @@ title: Projects page
         <div class="grid-view">
 
             {% for project in projects %}
-                <button class="project-card visual-pop" data-dialog="project-{{ loop.index }}">
+                <button class="project-card visual-pop" data-dialog="project-{{ tag }}-{{ loop.index }}">
                     <h2> {{ project.data.title }}</h2>
                     <p>{{ project.data.description }}</p>
-                    <img class="project-thumbnail" src="{{ project.data.thumbnail}}">
+                    {% if project.data.thumbnail %}
+                        <div class="project-thumbnail">
+
+                            <img style="width: 100%;" src="{{ project.data.thumbnail}}">
+                        </div>
+                    {% endif %}
                 </button>
             {% endfor %}
             
         </div>
     </section>
     {% for project in projects %}
-        <dialog id="project-{{ loop.index }}" class="project-card expanded">
-            <button class="close-button" data-close>X</button>
+        <dialog id="project-{{ tag }}-{{ loop.index }}" class="project-card expanded">
+            <button class="close-button" data-close>
+                X
+            </button>
             <h1> {{ project.data.title }}</h1>
-            {{ project.templateContent | safe }}
+            <div class="card-info">
+                {{ project.templateContent | safe }}
+            </div>
         </dialog>
     {% endfor %}
 {% endfor %}

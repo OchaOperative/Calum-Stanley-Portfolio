@@ -6,6 +6,7 @@ export default function (eleventyConfig) {
     eleventyConfig.addPassthroughCopy("vid");
     eleventyConfig.addPassthroughCopy("Styling.css");
     eleventyConfig.addPassthroughCopy("scripts.js");
+    eleventyConfig.addPassthroughCopy({ "img/favicon": "/" })
 
     eleventyConfig.addCollection("projectsByTag", function (collectionApi) {
         const groups = {};
