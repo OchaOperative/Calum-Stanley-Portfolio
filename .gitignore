@@ -41,13 +41,8 @@ _site/
 # Don’t check-in generated types
 /types/*
 !/types/index.d.ts
-/packages/build-awesome/types/*
-!/packages/build-awesome/types/index.d.ts
 
 # Ignore test files
 .cache
 test/stubs-layout-cache/_includes/*.js
-
-# Reuse docs from root
-packages/build-awesome/README.md
-packages/build-awesome/docs/
+test-results
