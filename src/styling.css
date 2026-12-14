@@ -188,7 +188,7 @@ p {
     display: grid;
     margin: 1em;
     gap: 1em;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(auto-fit, minmax(min(calc(100% - 1em), 500px), 1fr));
 }
 
 .project-section {
@@ -243,13 +243,13 @@ img.project-card {
 
 .project-card.expanded {
     box-sizing: border-box;
-    max-width: calc(100% - 10vh);
+    max-width: min(calc(100% - 2vw), 1000px);
     height: calc(100% - 10vh);
     align-self: center;
     justify-self: center;
-    margin: 5vh;
+    margin: auto;
     border: none;
-    padding: 0em 1em;
+    padding: clamp(1em, 2vh, 1em) clamp(0em, 2vw, 1em) ;
     border-radius: 20px;
     overflow-y: hidden;
     background-color: var(--button-dark);
@@ -267,10 +267,9 @@ img.project-card {
 
 .close-button {
     position: relative;
-    top: 1em;
     left: calc(100% - 3em);
     cursor: pointer;
-    padding: 1vh;
+    padding: 1em;
     background-color: var(--panel-grey);
     border: none;
     border-radius: 8px;
