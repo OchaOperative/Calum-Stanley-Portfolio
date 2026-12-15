@@ -4,7 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "start": "eleventy --serve",
+    "start": "eleventy --serve --watch",
     "build-ghpages": "npx @11ty/eleventy --pathprefix=/Calum-Stanley-Portfolio/",
     "test": "echo \"Error: no test specified\" && exit 1",
     "test:safari": "npx playwright test --headed --browser=webkit"

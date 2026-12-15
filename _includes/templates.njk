@@ -1,12 +1,12 @@
 {% macro aicon(image, link) %}
      {% set isExternal = link.startsWith('https://') %}
 
-    <a href="{{ link }}" 
+    <a class="icon pressable" href="{{ link }}" 
     {% if isExternal %}
          target="_blank" rel="noreffer noopener"
     {% endif %}>
 
-        <img class="icon" src="{{ image }}">
+        <img width="32px" height="32px" src="{{ image }}">
     </a>
 
 {% endmacro %}
@@ -24,7 +24,7 @@
 {% endmacro %}
 
 {% macro glink(link) %}
-    <a class="link-button pod visual-pop" target="_blank" rel="noreffer noopener" href="{{ link }}">
+    <a class="link-button pod visual-pop pressable" target="_blank" rel="noreffer noopener" href="{{ link }}">
         <h2>See package on GitHub:</h2>
         <img style="width: 3em;" src="/img/GitHub_Invertocat_Black.svg">
     </a>

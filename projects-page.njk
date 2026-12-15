@@ -3,15 +3,15 @@ layout: layout.njk
 title: Projects page
 ---
 
-{% for tag, projects in collections.projectsByTag %}
+{% for category, projects in collections.projectsByCategory %}
     <section class="project-section">
         <div class="page-header banner visual-pop under-bordered">
-            <h2>{{ tag | capitalize }}</h2>
+            <h2>{{ category | capitalize }}</h2>
         </div>
         <div class="grid-view">
 
             {% for project in projects %}
-                <button class="project-card visual-pop" data-dialog="project-{{ tag }}-{{ loop.index }}">
+                <button class="project-card visual-pop" data-dialog="project-{{ category }}-{{ loop.index }}">
                     <h2> {{ project.data.title }}</h2>
                     <p>{{ project.data.description }}</p>
                     {% if project.data.thumbnail %}
@@ -26,9 +26,9 @@ title: Projects page
         </div>
     </section>
     {% for project in projects %}
-        <dialog id="project-{{ tag }}-{{ loop.index }}" class="project-card expanded">
-            <button class="close-button" data-close>
-                X
+        <dialog id="project-{{ category }}-{{ loop.index }}" class="project-card expanded">
+            <button class="close-button pressable" data-close>
+                <img width="70%" src="/img/cross-icon.svg" alt="Close">
             </button>
             <h1> {{ project.data.title }}</h1>
             <div class="card-info">
