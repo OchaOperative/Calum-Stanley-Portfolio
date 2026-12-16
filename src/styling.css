@@ -220,6 +220,11 @@ video {
   background-color: var(--light-grey);
 }
 
+.project-card:not(.project-card.expanded):active {
+  cursor: pointer;
+  box-shadow: none;
+}
+
 h2 {
   text-align: center;
   font-family: "Franklin Gothic Medium", "Arial Narrow", Arial, sans-serif;
@@ -238,15 +243,17 @@ img.project-card {
   margin: none;
 }
 
-.card-embedded-media{
-    width: 80%;
-    height: auto;
+.card-embedded-media {
+  width: 80%;
+  height: auto;
 }
 
 .project-card.expanded {
   box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
   max-width: min(calc(100% - 2vw), 1000px);
-  height: calc(100% - 10vh);
+  max-height: 90vh;
   align-self: center;
   justify-self: center;
   margin: auto;
@@ -257,27 +264,73 @@ img.project-card {
   background-color: var(--button-dark);
 }
 
+.project-card.expanded:not([open]) {
+  display: none;
+}
+
 .project-card.expanded::backdrop {
   background-color: var(--overlay-black);
 }
 
 ::view-transition-group(expanding) {
-  animation-duration: 0.25s;
+  animation-duration: var(--card-transition-time);
   animation-timing-function: ease-in-out;
+}
+
+::view-transition-old(expanding) {
+  animation: var(--card-transition-time) both fade-out;
+  mix-blend-mode: normal;
+  height: 100%;
+  width: 100%;
+}
+
+::view-transition-new(expanding) {
+  animation: var(--card-transition-time) both fade-in;
+  mix-blend-mode: normal;
+  overflow: hidden;
+  height: 100%;
+  width: 100%;
+}
+
+@keyframes fade-out {
+  0% {
+    filter: brightness(1);
+    opacity: 1;
+  }
+  50%{
+    opacity: 1;
+    filter: brightness(0.2);
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes fade-in {
+  0%,
+  50% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
 }
 
 .close-button {
   position: absolute;
   right: 20px;
   cursor: pointer;
-  background-color: var(--panel-grey);
+  background-color: var(--dark-grey);
   border: none;
   border-radius: 8px;
   width: 30px;
   height: 30px;
   color: var(--light-grey);
   justify-content: center;
-  color: aliceblue;
+}
+
+.hidden {
+  visibility: hidden;
 }
 
 .card-info {
@@ -295,7 +348,6 @@ ul.bullet {
 
 body:has(dialog[open]) {
   overflow: hidden;
-  position: absolute;
 }
 
 body {
@@ -322,6 +374,7 @@ body {
 }
 
 :root {
+  --card-transition-time: 0.35s;
   --button-dark: #1b1b1b;
   --light-grey: #313131;
   --panel-grey: #454545;

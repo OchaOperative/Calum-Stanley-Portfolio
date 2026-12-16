@@ -26,9 +26,9 @@ title: Projects page
         </div>
     </section>
     {% for project in projects %}
-        <dialog id="project-{{ category }}-{{ loop.index }}" class="project-card expanded">
+        <dialog id="project-{{ category }}-{{ loop.index }}" class="project-card expanded visual-pop" closedby="any">
             <button class="close-button pressable" data-close>
-                <img width="70%" src="/img/cross-icon.svg" alt="Close">
+                <img width="60%" height="60%" src="/img/cross-icon.svg" alt="Close">
             </button>
             <h1> {{ project.data.title }}</h1>
             <div class="card-info">
