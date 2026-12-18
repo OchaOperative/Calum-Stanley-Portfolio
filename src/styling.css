@@ -328,9 +328,13 @@ img.project-card {
 
 ul.bullet {
   list-style-position: outside;
-  margin-left: 2.3em;
+  margin: 1em 1em 1em 2.3em;
   font-size: large;
   font-family: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
+}
+
+ul.bullet li {
+  margin: 1em;
 }
 
 body:has(dialog[open]) {

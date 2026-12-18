@@ -1,4 +1,121 @@
 ---
 title: Tech Teach
 description: Rapidly create in-engine walkthroughs with visual scripting.
+
 ---
+
+<p>
+  Tech Teach is a tool for the Unity Engine designed to give developers a way to
+  create in-engine walkthroughs for elements in a Unity project.
+</p>
+<p>
+  The target of Tech Teach is to improve two types of user experiences in
+  development for collaborative projects:
+</p>
+<ul class="bullet">
+  <li>
+    The process of creating tutorials or walkthroughs to explain a system or
+    subject in the engine to the end-user, the developer.
+  </li>
+  <li>
+    The experience of an end-user developer, following the aforementioned
+    documentation to understand its target subject.
+  </li>
+</ul>
+<h2>The Issue</h2>
+<p></p>
+<p>
+  While working on collaborative game projects, other collaborators remain on
+  track and integrated within the development processes by keeping them
+  informed, therefore communicating about iterations to the workflow structure
+  is essential.
+</p>
+<p>
+  One of the most common formats for education is tutorialization, also known as
+  a walkthrough. The walkthrough format has been present in areas before game
+  development, with baking following a 'recipe' as an example.
+</p>
+<p>
+  Often, a system developed for a game has its operation taught to others
+  through what can be described as 'external documentation', since personally
+  teaching the subject is impractical at scale.
+</p>
+<p>
+  Authoring external documentation involves:
+</p>
+<ul class="bullet">
+  <li>
+    Drafting an explanation of the system, taking into account the end-user's
+    potential level of understanding,
+  </li>
+  <li>
+    Creating the documentation in a format deemed appropriate,
+  </li>
+  <li>Distributing the documentation to the relevant parties</li>
+</ul>
+<p>
+  Study from external documentation involves:
+</p>
+<ul class="bullet">
+  <li>
+    Locating the correct documentation,
+  </li>
+  <li>
+    Following the documentation structure from an external source to the Unity
+    engine
+  </li>
+</ul>
+<h2>The solution</h2>
+<p>
+  Tech Teach's core design is to eliminate or otherwise reduce the following
+  main factors:
+</p>
+<ul class="bullet">
+  <li>
+    The work required to create documentation,
+  </li>
+  <li>
+    The potential inconsistency between documentation formats,
+  </li>
+  <li>
+    The dependency on documentation outside of the Unity engine
+  </li>
+</ul>
+<p>
+  Tech Teach's aim is to simplify both of the above issued processes through:
+</p>
+<ul class="bullet">
+  <li>
+    A 'plug-and-play' scripting system in-engine for authors seeking to create
+    documentation for a Unity project,
+  </li>
+  <li>
+    A visual format of tutorialization for end-users to follow located in the
+    Unity engine,
+  </li>
+  <li>
+    The An informed format for teaching concepts to end-users
+  </li>
+</ul>
+<p>
+  Tech teach uses a visual scripting system of 'contexts' and 'nodes' formed
+  into a 'Teach Graph'.
+</p>
+<p>
+  An author creates a context to be studied, a GameObject, a region in scene or
+  another intended exemplar; then applies nodes to create the behaviour
+  indicating relevant elements of that subject continuing to create a full teach
+  graph that covers the subject intended.
+</p>
+<p>
+  The system is designed to allow authors to quickly create modular walkthroughs
+  for an end-user developer to follow. For an end-user, they may launch a
+  created walkthrough through the main toolbar, or through a help menu upon
+  encountering a context defined in a walkthrough.
+</p>
+
+<p>
+  Additionally, Tech Teach's created walkthroughs are intended to promote
+  internal hyperlinking. Through internal hyperlinking, users can be directed
+  towards walkthroughs from other systems with authored walkthroughs.
+</p>
