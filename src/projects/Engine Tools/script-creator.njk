@@ -3,7 +3,7 @@ title: Script Creator
 description: Instance and subclass scripts easily.
 
 ---
-
+{% from "templates.njk" import glink %}
 <p>
   When using class inheritance in Unity, I found it cumbersome to create
   concrete and sub-classes of a given abstract class.
@@ -18,10 +18,69 @@ description: Instance and subclass scripts easily.
     A newly created script's file name is automatically used as the name of the
     created class,
   </li>
-  <li>Code stubs for Start() and Update(),</li>
-  <li>'using' directives for the basic Unity namespaces</li>
+  <li>Added code stubs for Start() and Update(),</li>
+  <li>Added 'using' directives for the basic Unity namespaces</li>
 </ul>
 <p>
-  This is great for new users, especially those who are new to programming or
-  C#, it lets them get straight
+  This is a good system for quick script creation and helps new users
+  (especially those who are new to programming or C# in general) as it lets them
+  get straight into creating new scripts without any extra setup.
 </p>
+<p>
+  The Unity system uses a template pattern to intuitively create new scripts
+  deriving from commonly used types, such as ScriptableObject, Shader and of
+  course MonoBehaviour.
+</p>
+<p>
+  But it doesn't have a feature to create a subclass of a desired script. To do
+  so, one solution is to create a new MonoBehaviour, edit the class base, then
+  possibly resolve any errors from unimplemented abstract members. Or
+  alternatively use an external IDE tool.
+</p>
+<p>
+  I wanted to make a new feature as simple as creating a MonoBehaviour in Unity,
+  but didn't require the steps above.
+</p>
+<p>
+  Using the same template system as Unity, I added a new menu item: 'Create
+  Subclass'. When a valid script is right-clicked in the project window, the
+  option becomes avaliable in the context menu, when pressed it will prompt for
+  a file name and then add the script to the project files, similar to a new
+  MonoBehaviour. But, as part of the process, it uses reflection to distill
+  necessary elements from the selected class to create the new subclass's
+  representation.
+</p>
+<p>
+  The script creator tool generates a new subclass with the following features:
+</p>
+<ul class="bullet">
+  <li>The subclass is placed in the same namespace as the base,</li>
+  <li>Code stubs for abstract members in the base are generated,</li>
+  <li>Using directives for referenced namespaces are generated</li>
+</ul>
+<p>
+  The code stubs, mostly for method implementations, takes into account the:
+  protection, parameters, return type, and if the method is generic to ensure
+  correct representation in the subclass.
+</p>
+<video
+  playsinline
+  controls
+  muted
+  src="/vid/Script-Creator-Footage.mp4"
+  type="video/mp4"
+>
+</video>
+<p>
+  In addition to the ability to subclass a script, I also added a feature to
+  allow instantiation of ScriptableObjects from the same menu. Instead of being
+  constrained to the 'CreateAssetMenu' attribute, after clicking a
+  ScriptableObject in the project window you can simply use the context menu to
+  create a new instance like the subclass feature.
+</p>
+<p>
+  This tool can be found on GitHub avaliable to be imported into Unity using the
+  link below.
+</p>
+
+{{ glink("https://github.com/OchaOperative/SOCreator") }}
