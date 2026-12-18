@@ -1,19 +1,69 @@
 ---
 layout: layout.njk
 title: About Me
+
 ---
+{% from "templates.njk" import panel %}
 
 <div class="page-header banner">
-    <div>
-        <h1>About page</h1>
-        <h2>Who am I?</h2>
-        <h3>Intro</h3>
-        <h3>Qualities</h3>
-        <h3>Goals</h3>
-        <h2>Skills</h2>
-        <h3>Qualifications</h3>
-        <h3>Working skills</h3>
-        <h2>Other</h2>
-        <h3>Interests</h3>
-    </div>
+  <div>
+    <h1>About page</h1>
+    <h2>Who am I?</h2>
+    <h3>Intro</h3>
+    <h3>Qualities</h3>
+    <h3>Goals</h3>
+    <h2>Skills</h2>
+    <h3>Qualifications</h3>
+    <h3>Working skills</h3>
+    <h2>Other</h2>
+    <h3>Interests</h3>
+  </div>
 </div>
+{% call panel() %}
+  <h1>Who am I?</h1>
+  <p>
+    Hi, my name is Calum. I'm a programmer studying programming for games at
+    Falmouth University.
+  </p>
+  <p>
+    I'm a curious person who enjoys problem solving and figuring out the
+    workings behind things. My main focus is on programming, but I love to study
+    and discuss a wider range of things that take my interest.
+  </p>
+  <p>As a programmer and game developer, I have 3 main goals:</p>
+  <ul class="bullet">
+    <li>
+      To explore, iterate and innovate the ways players find enjoyment or learn
+      in games.
+    </li>
+    <li>
+      To empower other developers with tools and systems to work with more
+      creative agency.
+    </li>
+    <li>To improve my skills so I can express my ideas better.</li>
+  </ul>
+{% endcall %}
+{% call panel() %}
+  <h2>My skills</h2>
+  <h3>Qualifications:</h3>
+  <ul class="bullet">
+    <li>
+      Level 3 Diploma in Games Programming - Distinction
+    </li>
+    <li>
+      BA(Hons) Game Development: Programming -
+      <i style="color: orange;">In Progress</i>
+    </li>
+  </ul>
+  <h3>Other skills</h3>
+  <p>
+    While a student at Falmouth, I worked as a student ambassador and was
+    promoted to senior ambassador. In this role I was one of four
+    representatives for the entire Games Academy at Falmouth and trained in fire
+    wardening + first aid.
+  </p>
+{% endcall %}
+{% call panel() %}
+  <h2>More about me</h2>
+  <p>interests</p>
+{% endcall %}
