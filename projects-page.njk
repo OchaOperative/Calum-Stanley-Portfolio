@@ -1,40 +1,44 @@
 ---
 layout: layout.njk
 title: Projects page
+
 ---
 
 {% for category, projects in collections.projectsByCategory %}
-    <section class="project-section">
-        <div class="page-header banner visual-pop under-bordered">
-            <h2>{{ category | capitalize }}</h2>
-        </div>
-        <div class="grid-view">
-
-            {% for project in projects %}
-                <button class="project-card visual-pop" data-dialog="project-{{ category }}-{{ loop.index }}">
-                    <h2> {{ project.data.title }}</h2>
-                    <p>{{ project.data.description }}</p>
-                    {% if project.data.thumbnail %}
-                        <div class="project-thumbnail">
-
-                            <img style="width: 100%;" src="{{ project.data.thumbnail}}">
-                        </div>
-                    {% endif %}
-                </button>
-            {% endfor %}
-            
-        </div>
-    </section>
-    {% for project in projects %}
-        <dialog id="project-{{ category }}-{{ loop.index }}" class="project-card expanded visual-pop" closedby="any">
-            <button class="close-button pressable" data-close>
-                <img width="60%" height="60%" src="/img/cross-icon.svg" alt="Close">
-            </button>
-            <h1> {{ project.data.title }}</h1>
-            <div class="card-info">
-                {{ project.templateContent | safe }}
+  <section class="project-section">
+    <div class="page-header banner visual-pop under-bordered">
+      <h2>{{ category | capitalize }}</h2>
+    </div>
+    <div class="grid-view">
+      {% for project in projects %}
+        <button
+          class="project-card visual-pop"
+          data-dialog="project-{{ category }}-{{ loop.index }}"
+        >
+          <h2>{{ project.data.title }}</h2>
+          <p>{{ project.data.description }}</p>
+          {% if project.data.thumbnail %}
+            <div class="project-thumbnail">
+              <img style="width: 100%;" src="{{ project.data.thumbnail}}">
             </div>
-        </dialog>
-    {% endfor %}
+          {% endif %}
+        </button>
+      {% endfor %}
+    </div>
+  </section>
+  {% for project in projects %}
+    <dialog
+      id="project-{{ category }}-{{ loop.index }}"
+      class="project-card expanded visual-pop"
+      closedby="any"
+    >
+      <button class="close-button pressable" data-close>
+        <img width="60%" height="60%" src="/img/cross-icon.svg" alt="Close">
+      </button>
+      <h1>{{ project.data.title }}</h1>
+      <div class="card-info">
+        {{ project.templateContent | safe }}
+      </div>
+    </dialog>
+  {% endfor %}
 {% endfor %}
-

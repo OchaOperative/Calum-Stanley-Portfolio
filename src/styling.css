@@ -278,32 +278,19 @@ img.project-card {
 }
 
 ::view-transition-old(expanding) {
-  animation: var(--card-transition-time) both fade-out;
+  animation: var(--card-transition-time) both;
   mix-blend-mode: normal;
   height: 100%;
   width: 100%;
+  filter: brightness(0);
 }
 
 ::view-transition-new(expanding) {
-  animation: var(--card-transition-time) both fade-in;
+  animation: var(--card-transition-time) ease-out both fade-in;
   mix-blend-mode: normal;
   overflow: hidden;
   height: 100%;
   width: 100%;
-}
-
-@keyframes fade-out {
-  0% {
-    filter: brightness(1);
-    opacity: 1;
-  }
-  50%{
-    opacity: 1;
-    filter: brightness(0.2);
-  }
-  100% {
-    opacity: 0;
-  }
 }
 
 @keyframes fade-in {
@@ -374,7 +361,7 @@ body {
 }
 
 :root {
-  --card-transition-time: 0.35s;
+  --card-transition-time: 0.5s;
   --button-dark: #1b1b1b;
   --light-grey: #313131;
   --panel-grey: #454545;
