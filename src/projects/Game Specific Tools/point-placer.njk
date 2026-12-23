@@ -2,47 +2,73 @@
 title: Point Placer (Unreleased project)
 thumbnail: /img/project-icons/point-placer.png
 description: For defining locations in a scene intuitively without clogging the hierarchy.
+
 ---
 
 <p>
-    When defining static locations in a scene, the most common way of doing so is to create an empty GameObject and position that where intended.&nbsp;
-    This is very frequently done for many different systems: player/enemy spawn points, item spawn points, ambient particle effects, pathfinding markers and so on.
+  When defining static locations in a scene, the most common way of doing so is
+  to create an empty GameObject and position that where intended.&nbsp; This is
+  very frequently done for many different systems: player/enemy spawn points,
+  item spawn points, ambient particle effects, pathfinding markers and so on.
 </p>
 
 <p>
-    But this causes a few main issues:
+  But this causes a few main issues:
 </p>
 <ul class="bullet">
-    <li>Positioning multiple individual GameObjects takes time to ensure precise placement,</li>
-    <li>
-        There is poor visualisation for existing points, unless they have an icon applied.&nbsp;In which case that has it's own issues
-        such as the icons clouding the screen unless visibility controls are applied.
-    </li>
-    <li>The hierarchy becomes filled with empty GameObjects, and if they are nested in a parent, it only serves to make the below issue worse.</li>
-    <li>The scene serializes a lot of data per object that is not necessary, and is not stripped in builds,</li>
+  <li>
+    Positioning multiple individual GameObjects takes time to ensure precise
+    placement,
+  </li>
+  <li>
+    There is poor visualisation for existing points, unless they have an icon
+    applied.&nbsp;In which case that has it's own issues such as the icons
+    clouding the screen unless visibility controls are applied.
+  </li>
+  <li>
+    The hierarchy becomes filled with empty GameObjects, and if they are nested
+    in a parent, it only serves to make the below issue worse.
+  </li>
+  <li>
+    The scene serializes a lot of data per object that is not necessary, and is
+    not stripped in builds,
+  </li>
 </ul>
 
 <p>
-    To just designate static positions, GameObjects feel like a misuse case.
+  To just designate static positions, GameObjects feel like a misuse case.
 </p>
 
-<img class="card-embedded-media" src="/img/empty-diffs.png" alt="Image of a diff showing 30 lines changed for one new empty GameObject.">
+<img
+  class="card-embedded-media"
+  src="/img/empty-diffs.png"
+  alt="Image of a diff showing 30 lines changed for one new empty GameObject."
+>
 
 <p>
-    For a side-scrolling 2.5D roguelike game, I created a tool that allows designers to place enemy spawn points on the floor in a scene.&nbsp;
-    With, this they could then drag the points around to adjust the position and adjust the data contained on each point such as radius and 
-    the spawn wave.
+  For a side-scrolling 2.5D roguelike game, I created a tool that allows
+  designers to place enemy spawn points on the floor in a scene.&nbsp; With,
+  this they could then drag the points around to adjust the position and adjust
+  the data contained on each point such as radius and the spawn wave.
 </p>
 
-<video playsinline controls muted src="/vid/point-placer-footage.mp4" type="video/mp4"></video>
+<video playsinline controls muted>
+  <source src="/vid/webm/point-placer-footage.webm" type="video/webm">
+  <source src="/vid/mp4/point-placer-footage.mp4" type="video/mp4">
+</video>
 
 <p>
-    All of this data is then serialized to the relevent component in scene and only show when the GameObject with the component is selected.&nbsp;
-    This way, both the hierarchy and scene view remain uncluttered but the points show when you desire.
+  All of this data is then serialized to the relevent component in scene and
+  only show when the GameObject with the component is selected.&nbsp; This way,
+  both the hierarchy and scene view remain uncluttered but the points show when
+  you desire.
 </p>
 
 <p>
-    This was my first engine tool for Unity, and I learnt a lot about how to handle serialization in Unity and how to work with the editor tool APIs.&nbsp;I
-     created the tool when I was approached to create a system for spawning in a game project and worked with the designers to make the interface as intuitive
-    for them as possible.&nbsp;Unfortunately however, the project was not released.
+  This was my first engine tool for Unity, and I learnt a lot about how to
+  handle serialization in Unity and how to work with the editor tool
+  APIs.&nbsp;I created the tool when I was approached to create a system for
+  spawning in a game project and worked with the designers to make the interface
+  as intuitive for them as possible.&nbsp;Unfortunately however, the project was
+  not released.
 </p>

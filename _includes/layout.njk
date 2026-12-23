@@ -3,34 +3,35 @@
 {% from "templates.njk" import aicon %}
 
 <html lang="en" dir="ltr">
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-<link rel="manifest" href="/site.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="manifest" href="/site.webmanifest">
 
-<head>
+  <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Calum Stanley's portfolio</title>
     <link rel="stylesheet" href="/src/styling.css">
-</head>
+  </head>
 
-<script src="/scripts.js" defer></script>
-<body>
+  <script src="/scripts.js" defer></script>
+  <body>
     <div class="background-wrapper">
-        <video class="background-video" autoplay playsinline muted loop src="/vid/stock-vid.mp4" ></video>
+      <video class="background-video" autoplay playsinline muted loop>
+        <source src="/vid/mp4/Portfolio-Hero-Video.mp4" type="video/mp4">
+      </video>
     </div>
     <div>
-        <header class="page-header under-bordered visual-pop">
-            {{ aicon("/img/homepage-icon.svg", "/") }}
-            <div class="banner">
-                <h1 class="header-item">{{ title }}</h1>
-
-            </div>
-        </header>
-        <div>
-            {{ content | safe }}
+      <header class="page-header under-bordered visual-pop">
+        {{ aicon("/img/homepage-icon.svg", "/") }}
+        <div class="banner">
+          <h1 class="header-item">{{ title }}</h1>
         </div>
+      </header>
+      <div>
+        {{ content | safe }}
+      </div>
     </div>
-</body>
+  </body>
 </html>
