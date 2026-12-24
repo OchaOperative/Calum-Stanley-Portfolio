@@ -1,31 +1,42 @@
-{% macro aicon(image, link) %}
-     {% set isExternal = link.startsWith('https://') %}
+{% macro aicon(image, link, alt) %}
+  {% set isExternal = link.startsWith('https://') %}
 
-    <a class="icon pressable" href="{{ link }}" 
+  <a
+    class="icon pressable"
+    href="{{ link }}"
     {% if isExternal %}
-         target="_blank" rel="noreffer noopener"
-    {% endif %}>
-
-        <img width="32px" height="32px" src="{{ image }}">
-    </a>
-
+      target="_blank"
+      rel="noreffer noopener"
+    {% endif %}
+  >
+    <img width="32px" height="32px" src="{{ image }}" alt="{{ alt }}">
+  </a>
 {% endmacro %}
 
 {% macro panel() %}
-        <div class="main-body visual-pop under-bordered">
-            {{ caller() }}
-        </div>
+  <div class="main-body visual-pop under-bordered">
+    {{ caller() }}
+  </div>
 {% endmacro %}
 
 {% macro button() %}
-    <div class="button pod visual-pop">
-        {{ caller() }}
-    </div>
+  <div class="button pod visual-pop">
+    {{ caller() }}
+  </div>
 {% endmacro %}
 
 {% macro glink(link) %}
-    <a class="link-button pod visual-pop pressable" target="_blank" rel="noreffer noopener" href="{{ link }}">
-        <h2>See package on GitHub:</h2>
-        <img style="width: 3em;" src="/img/GitHub_Invertocat_Black.svg">
-    </a>
+  <a
+    class="link-button pod visual-pop pressable"
+    target="_blank"
+    rel="noreffer noopener"
+    href="{{ link }}"
+  >
+    <h2>See package on GitHub:</h2>
+    <img
+      style="width: 3em;"
+      src="/img/GitHub_Invertocat_Black.svg"
+      alt=""
+    >
+  </a>
 {% endmacro %}

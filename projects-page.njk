@@ -19,7 +19,11 @@ title: Projects page
           <p>{{ project.data.description }}</p>
           {% if project.data.thumbnail %}
             <div class="project-thumbnail">
-              <img style="width: 100%;" src="{{ project.data.thumbnail}}">
+              <img
+                style="width: 100%;"
+                src="{{ project.data.thumbnail}}"
+                alt=""
+              >
             </div>
           {% endif %}
         </button>
