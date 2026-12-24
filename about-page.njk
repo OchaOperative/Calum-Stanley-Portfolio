@@ -5,20 +5,6 @@ title: About Me
 ---
 {% from "templates.njk" import panel %}
 
-<div class="page-header banner">
-  <div>
-    <h1>About page</h1>
-    <h2>Who am I?</h2>
-    <h3>Intro</h3>
-    <h3>Qualities</h3>
-    <h3>Goals</h3>
-    <h2>Skills</h2>
-    <h3>Qualifications</h3>
-    <h3>Working skills</h3>
-    <h2>Other</h2>
-    <h3>Interests</h3>
-  </div>
-</div>
 {% call panel() %}
   <h1>Who am I?</h1>
   <p>
@@ -67,7 +53,7 @@ title: About Me
 {% call panel() %}
   <h1>My skills</h1>
   <div class="pod">
-    <h3>Qualifications:</h3>
+    <h2>Qualifications:</h2>
     <ul class="bullet">
       <li>
         Level 3 Diploma in Games Programming - Distinction
@@ -78,7 +64,7 @@ title: About Me
       </li>
     </ul>
   </div>
-  <h3>Working skills</h3>
+  <h2>Working skills</h2>
   <ul class="bullet">
     <li>
       Experience in collaborative development using the Agile format:
@@ -190,7 +176,7 @@ title: About Me
 {% call panel() %}
   <h1>More about me</h1>
 
-  <h3>Programming style</h3>
+  <h2>Programming style</h2>
   <p>
     When designing systems or programming them, I prefer systems that are
     clear-cut, modular and follow a good structure of conventions. I believe
@@ -204,9 +190,9 @@ title: About Me
       href="https://csharpcodingguidelines.com/"
       target="_blank"
       rel="noreffer noopener"
-    >this</a>
-    set of guidelines I have found useful, particularly when agreeing upon
-    working standards with other team members in projects.
+    >this set of guidelines</a>
+    I have found useful, particularly when agreeing upon working standards with
+    other team members in projects.
   </p>
   <p>
     I like to follow structures such as the common design patterns when
@@ -229,7 +215,7 @@ title: About Me
     future.
   </p>
 
-  <h3>Interests</h3>
+  <h2>Interests</h2>
   <p>
     I am mainly a programmer, but I like to design for lots of elements in a
     game and enjoy identifying a player experience and working to improve that.
@@ -271,12 +257,20 @@ title: About Me
     freely without constraint, and I think that is important for games as an
     artform.
   </p>
-  <h3>Other</h3>
+  <h2>Other</h2>
   <p>
     While a student at Falmouth, I worked as a student ambassador and was
     promoted to senior ambassador. In this role I was one of four
     representatives for the entire Games Academy at Falmouth and trained in fire
     wardening + first aid.
+  </p>
+  <p>
+    I also made this entire website from scratch using HTML and <a
+      style="display: inline-block; color: blue;"
+      href="https://www.11ty.dev/"
+      target="_blank"
+      rel="noreffer noopener"
+    >11ty</a>.
   </p>
 {% endcall %}
 
